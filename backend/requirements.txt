@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+vaderSentiment
+duckduckgo-search
+pydantic
+yfinance

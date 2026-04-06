@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Stock Sentiment Analyzer</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe g1"></div>
+        <div class="globe g2"></div>
+    </div>
+
+    <header class="hero">
+        <h1>AI Stock Sentiment Analyzer</h1>
+        <p>Analyze market trends using AI, backed by real-time news.</p>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('single')">Single Stock</button>
+            <button class="tab-btn" onclick="switchTab('compare')">Compare Stocks</button>
+        </div>
+
+        <div id="single-search" class="search-container active">
+            <div class="input-wrapper">
+                <input type="text" id="stock-input" placeholder="e.g. Apple, TCS, Tesla" autocomplete="off">
+                <div id="single-autocomplete" class="autocomplete-list hidden"></div>
+            </div>
+            <button onclick="analyzeStock()">Analyze</button>
+        </div>
+
+        <div id="compare-search" class="search-container">
+            <div class="input-wrapper">
+                <input type="text" id="stock1-input" placeholder="Stock 1 (e.g. Apple)" autocomplete="off">
+                <div id="compare1-autocomplete" class="autocomplete-list hidden"></div>
+            </div>
+            <div class="input-wrapper">
+                <input type="text" id="stock2-input" placeholder="Stock 2 (e.g. Microsoft)" autocomplete="off">
+                <div id="compare2-autocomplete" class="autocomplete-list hidden"></div>
+            </div>
+            <button onclick="compareStocks()">Compare</button>
+        </div>
+        
+        <div id="loader" class="loader hidden"></div>
+        <div id="error-message" class="error-message hidden"></div>
+    </header>
+
+    <main class="container">
+        <!-- Single Analysis View -->
+        <section id="single-results" class="results-grid hidden">
+            <div class="dashboard-cards">
+                <div class="glass-card stat-card">
+                    <h3>Sentiment Score</h3>
+                    <div id="sentiment-score" class="score-value">0.00</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3>Recommendation</h3>
+                    <div id="recommendation" class="rec-value">Hold</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3>Confidence</h3>
+                    <div id="confidence" class="conf-value">0%</div>
+                </div>
+            </div>
+
+            <div class="glass-card explanation-panel">
+                <h3>AI Explanation</h3>
+                <p id="explanation-text">Waiting for analysis...</p>
+            </div>
+
+            <div class="charts-grid">
+                <div class="glass-card chart-container">
+                    <h3>Sentiment Distribution</h3>
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-card headlines-panel">
+                <h3>Recent News Sentiments</h3>
+                <ul id="headlines-list" class="news-list">
+                    <!-- News items will go here -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Compare Analysis View -->
+        <section id="compare-results" class="compare-grid hidden">
+            <!-- Stock 1 Column -->
+            <div class="compare-col" id="compare-col-1">
+                <h2 id="c1-title">Stock 1</h2>
+                <div class="dashboard-cards compact">
+                    <div class="glass-card stat-card"><span id="c1-score">0.00</span> Score</div>
+                    <div class="glass-card stat-card"><span id="c1-rec">Hold</span></div>
+                </div>
+                <div class="glass-card explanation-panel">
+                    <p id="c1-exp">...</p>
+                </div>
+                <div class="glass-card chart-container">
+                    <canvas id="c1-pieChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Stock 2 Column -->
+            <div class="compare-col" id="compare-col-2">
+                <h2 id="c2-title">Stock 2</h2>
+                <div class="dashboard-cards compact">
+                    <div class="glass-card stat-card"><span id="c2-score">0.00</span> Score</div>
+                    <div class="glass-card stat-card"><span id="c2-rec">Hold</span></div>
+                </div>
+                <div class="glass-card explanation-panel">
+                    <p id="c2-exp">...</p>
+                </div>
+                <div class="glass-card chart-container">
+                    <canvas id="c2-pieChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
